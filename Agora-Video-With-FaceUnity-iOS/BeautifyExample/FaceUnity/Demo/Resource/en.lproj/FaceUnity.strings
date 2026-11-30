@@ -123,3 +123,9 @@
 "天鹅颈" = "天鹅颈";
 "面部提拉" = "Face Lift";
 "鼻翼" = "Nose Alar";
+
+/// --- synced from FULiveDemo (skin/shape/body) ---
+"瘦手臂" = "Arm Slimming";
+"直角肩" = "Shoulder Line";
+"自然" = "Natural";
+"返回" = "Back";

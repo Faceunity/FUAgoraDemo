@@ -93,6 +93,14 @@
             [[FURenderKit shareRenderKit].bodyBeauty setParam:@(value) forName:@"SwanNeckStrength" paramType:FUParamTypeDouble];
         
             break;
+        case FUBeautyBodyItemArmSlim:
+            [[FURenderKit shareRenderKit].bodyBeauty setParam:@(value) forName:@"ArmSlimStrength" paramType:FUParamTypeDouble];
+        
+            break;
+        case FUBeautyBodyItemStraightShoulder:
+            [[FURenderKit shareRenderKit].bodyBeauty setParam:@(value) forName:@"StraightShoulderStrength" paramType:FUParamTypeDouble];
+        
+            break;
     }
 }
 

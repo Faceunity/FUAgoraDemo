@@ -72,8 +72,39 @@ typedef NS_ENUM(NSUInteger, FUBeautyShape) {
     FUBeautyShapeCustomWarpSmallHead,  // 小头，custom_warp_small_head，0.0-1.0，默认 0.0
     FUBeautyShapeCustomWarpEyeOutter,  // 外眼角，custom_warp_eye_outter，0.0-1.0，默认 0.5
     FUBeautyShapeCustomWarpMouthWidth, // 嘴巴宽度，custom_warp_mouth_width，0.0-1.0，默认 0.5
-    FUBeautyShapeCustomWarpNoseAlar    // 鼻翼，custom_warp_nose_alar，0.0-1.0，默认 0.5
+    FUBeautyShapeCustomWarpNoseAlar,   // 鼻翼，custom_warp_nose_alar，0.0-1.0，默认 0.5
+    FUBeautyShapeCustomWarpNoseBridge,
+    FUBeautyShapeCustomWarpNoseTip,
+    FUBeautyShapeLipPout,
+    FUBeautyShapeCheekLong,
+    FUBeautyShapeCheekCircle,
+    FUBeautyShapeCheekOval
 };
+
+static inline BOOL FUBeautyShapeIsFaceThinning(FUBeautyShape type) {
+    return type == FUBeautyShapeCheekThinning || type == FUBeautyShapeCheekLong ||
+        type == FUBeautyShapeCheekCircle || type == FUBeautyShapeCheekOval;
+}
+
+static inline UIImage * FUCommonUIDisclosureImage(void) {
+    if (@available(iOS 13.0, *)) {
+        UIImageSymbolConfiguration *configuration = [UIImageSymbolConfiguration configurationWithPointSize:9 weight:UIImageSymbolWeightMedium];
+        return [UIImage systemImageNamed:@"chevron.right" withConfiguration:configuration];
+    }
+    UIGraphicsBeginImageContextWithOptions(CGSizeMake(6, 10), NO, 0);
+    UIBezierPath *path = [UIBezierPath bezierPath];
+    [path moveToPoint:CGPointMake(1, 1)];
+    [path addLineToPoint:CGPointMake(5, 5)];
+    [path addLineToPoint:CGPointMake(1, 9)];
+    path.lineWidth = 1.5;
+    path.lineCapStyle = kCGLineCapRound;
+    path.lineJoinStyle = kCGLineJoinRound;
+    [[UIColor whiteColor] setStroke];
+    [path stroke];
+    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+}
 
 /// 美体模块子功能
 typedef NS_ENUM(NSUInteger, FUBeautyBodyItem) {
@@ -85,15 +116,17 @@ typedef NS_ENUM(NSUInteger, FUBeautyBodyItem) {
     FUBeautyBodyItemSmallHead, // 小头,
     FUBeautyBodyItemThinLeg, // 瘦腿,
     FUBeautyBodyItemBreast, // 丰胸,
-    FUBeautyBodyItemSwanNeck, // 天鹅颈
+    FUBeautyBodyItemSwanNeck, // 天鹅颈,
+    FUBeautyBodyItemArmSlim, // 瘦手臂,
+    FUBeautyBodyItemStraightShoulder, // 直角肩
 };
 
 
 #pragma mark - 持久化 Key
 
-static NSString * const FUPersistentBeautySkinKey = @"FUPersistentBeautySkin_v9.1.0";
-static NSString * const FUPersistentBeautySkinSegmentationKey = @"FUPersistentBeautySkinSegmentation_v9.1.0";
-static NSString * const FUPersistentBeautyShapeKey = @"FUPersistentBeautyShape_v9.1.0";
+static NSString * const FUPersistentBeautySkinKey = @"FUPersistentBeautySkin_v9.2.0";
+static NSString * const FUPersistentBeautySkinSegmentationKey = @"FUPersistentBeautySkinSegmentation_v9.2.0";
+static NSString * const FUPersistentBeautyShapeKey = @"FUPersistentBeautyShape_v9.2.0";
 
 #pragma mark - 常量
 
